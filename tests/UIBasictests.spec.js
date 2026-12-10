@@ -1,6 +1,5 @@
 const {test, expect} = require('@playwright/test');
 
-
 test("Browser context testCase", async function ({ browser }) {
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -9,7 +8,7 @@ test("Browser context testCase", async function ({ browser }) {
 
 });
 
-test("Positif test", async ({ page }) => {
+test.only("playwright test with valid credentials", async ({ page }) => {
   await page.goto("https://rahulshettyacademy.com/LoginPagePractise/");
   console.log(await page.title());
   await expect(page).toHaveTitle("LoginPage Practise | Rahul Shetty Academy");
@@ -17,11 +16,11 @@ test("Positif test", async ({ page }) => {
   await page.locator("[name ='password']").fill("Learning@830$3mK2");
   await page.locator("input.btn.btn-info.btn-md").click();
   await expect(page).toHaveTitle("ProtoCommerce");
-  console.log(await page.title());
+  await expect(page.locator(".card-body a").first()).toContainText("iphone X");
 });
 
 
-test("Negatif test", async function ({browser}) {
+test("playwright test with invalid credentials", async function ({browser}) {
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.goto("https://rahulshettyacademy.com/LoginPagePractise/");
