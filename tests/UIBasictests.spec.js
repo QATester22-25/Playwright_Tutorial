@@ -8,18 +8,6 @@ test("Browser context testCase", async function ({ browser }) {
 
 });
 
-test.only("playwright test with valid credentials", async ({ page }) => {
-  await page.goto("https://rahulshettyacademy.com/LoginPagePractise/");
-  console.log(await page.title());
-  await expect(page).toHaveTitle("LoginPage Practise | Rahul Shetty Academy");
-  await page.locator("#username").fill("rahulshettyacademy");
-  await page.locator("[name ='password']").fill("Learning@830$3mK2");
-  await page.locator("input.btn.btn-info.btn-md").click();
-  await expect(page).toHaveTitle("ProtoCommerce");
-  await expect(page.locator(".card-body a").first()).toContainText("iphone X");
-});
-
-
 test("playwright test with invalid credentials", async function ({browser}) {
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -33,4 +21,16 @@ test("playwright test with invalid credentials", async function ({browser}) {
   await expect(page.locator("[style*='block']")).toContainText("Incorrect username");
 });
 
-
+test.only("playwright test with valid credentials", async ({ page }) => {
+  const cardTitles = page.locator(".card-body a");
+  await page.goto("https://rahulshettyacademy.com/LoginPagePractise/");
+  console.log(await page.title());
+  await expect(page).toHaveTitle("LoginPage Practise | Rahul Shetty Academy");
+  await page.locator("#username").fill("rahulshettyacademy");
+  await page.locator("[name ='password']").fill("Learning@830$3mK2");
+  await page.locator("input.btn.btn-info.btn-md").click();
+  await expect(page).toHaveTitle("ProtoCommerce");
+  await expect(page.locator(".card-body a").first()).toContainText("iphone X");
+  const titles = await cardTitles.allTextContents();
+  console.log(titles)
+});
