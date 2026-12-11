@@ -8,7 +8,7 @@ export default defineConfig({
   testDir: "./tests",
 
   //Component timeOut
-  timeout: 40 * 1000,
+  timeout: 20 * 1000,
 
   //Assertion timeOut
   expect: {
@@ -17,7 +17,7 @@ export default defineConfig({
   reporter: "html",
 
   use: {
-    browserName: "firefox",
+    browserName: "chromium",
     headless: false /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */,
     trace: "on-first-retry",
   },
