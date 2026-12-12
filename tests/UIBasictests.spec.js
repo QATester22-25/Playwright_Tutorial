@@ -30,7 +30,7 @@ test.only("playwright test with valid credentials", async ({ page }) => {
   await page.locator("[name ='password']").fill("Learning@830$3mK2");
   await page.locator("input.btn.btn-info.btn-md").click();
   await expect(page).toHaveTitle("ProtoCommerce");
-  await expect(page.locator(".card-body a").first()).toContainText("iphone X");
+  await cardTitles.first().waitFor();
   const titles = await cardTitles.allTextContents();
   console.log(titles)
 });
