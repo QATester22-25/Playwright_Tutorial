@@ -36,7 +36,7 @@ test("playwright test with valid credentials", async ({ page }) => {
   console.log(titles);
 });
 
-test.only("dropdown test", async ({ page }) => {
+test("dropdown test", async ({ page }) => {
   await page.goto("https://rahulshettyacademy.com/LoginPagePractise/");
   const firstBlinkingText = page.locator('[href*="documents-request"]');
   await expect(firstBlinkingText).toHaveAttribute("class", "blinkingText");
@@ -46,14 +46,43 @@ test.only("dropdown test", async ({ page }) => {
   await secondRadioBtn.click();
   await expect(secondRadioBtn).toBeChecked();
   const firstRadioBtn = page.locator(".checkmark").nth(0);
-  expect (await firstRadioBtn.isChecked()).toBeFalsy();
-  console.log(`User radio button is checked: ${await secondRadioBtn.isChecked()}`);
+  expect(await firstRadioBtn.isChecked()).toBeFalsy();
+  console.log(
+    `User radio button is checked: ${await secondRadioBtn.isChecked()}`,
+  );
   await page.locator("#okayBtn").click();
   const dropdown = page.locator("select.form-control");
   await dropdown.selectOption("consult");
   await page.locator("input#terms").check();
   await expect(page.locator("input#terms").isChecked()).toBeTruthy();
   await page.locator("input.btn.btn-info.btn-md").click();
+  const cardTitles = page.locator(".card-body a");
+  await cardTitles.first().waitFor();
+  const titles = await cardTitles.allTextContents();
+  console.log(titles);
+});
+
+test.only("child window handling", async ({ browser }) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto("https://rahulshettyacademy.com/LoginPagePractise/");
+  const firstBlinkingText = page.locator('[href*="documents-request"]');
+  const [newPage] = await Promise.all([
+    context.waitForEvent("page"),
+    firstBlinkingText.click(),
+  ]);
+  const text = await newPage.locator(".im-para.red").textContent();
+  expect(await text).toContain("mentor@rahulshettyacademy.com");
+  console.log(text);
+  const arrayText = text.split("@");
+  const domain = arrayText[1].split(".")[0];
+  console.log(domain);
+  await newPage.close();
+  await page.locator("#username").fill(domain);
+  console.log(await page.locator("#username").inputValue());
+  await page.locator("[name ='password']").fill("Learning@830$3mK2");
+  await page.locator("input.btn.btn-info.btn-md").click();
+  await expect(page).toHaveTitle("ProtoCommerce");
   const cardTitles = page.locator(".card-body a");
   await cardTitles.first().waitFor();
   const titles = await cardTitles.allTextContents();
