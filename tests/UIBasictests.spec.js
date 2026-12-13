@@ -38,6 +38,8 @@ test("playwright test with valid credentials", async ({ page }) => {
 
 test.only("dropdown test", async ({ page }) => {
   await page.goto("https://rahulshettyacademy.com/LoginPagePractise/");
+  const firstBlinkingText = page.locator('[href*="documents-request"]');
+  await expect(firstBlinkingText).toHaveAttribute("class", "blinkingText");
   await page.locator("#username").fill("rahulshettyacademy");
   await page.locator("[name ='password']").fill("Learning@830$3mK2");
   const secondRadioBtn = page.locator(".checkmark").nth(1);
