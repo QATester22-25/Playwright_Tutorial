@@ -8,17 +8,17 @@ export default defineConfig({
   testDir: "./tests",
 
   //Component timeOut
-  timeout: 20 * 1000,
+  timeout: 40 * 1000,
 
   //Assertion timeOut
   expect: {
-    timeout: 30 * 1000,
+    timeout: 10 * 1000,
   },
   reporter: "html",
 
   use: {
     browserName: "chromium",
-    headless: false,
+    screenshot: 'only-on-failure',
     trace: "on-first-retry",
   },
 });
