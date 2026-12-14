@@ -62,7 +62,7 @@ test("dropdown test", async ({ page }) => {
   console.log(titles);
 });
 
-test.only("child window handling", async ({ browser }) => {
+test("child window handling", async ({ browser }) => {
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.goto("https://rahulshettyacademy.com/LoginPagePractise/");
@@ -71,12 +71,11 @@ test.only("child window handling", async ({ browser }) => {
     context.waitForEvent("page"),
     firstBlinkingText.click(),
   ]);
+  await newPage.waitForLoadState("domcontentloaded");
   const text = await newPage.locator(".im-para.red").textContent();
   expect(await text).toContain("mentor@rahulshettyacademy.com");
-  console.log(text);
   const arrayText = text.split("@");
   const domain = arrayText[1].split(".")[0];
-  console.log(domain);
   await newPage.close();
   await page.locator("#username").fill(domain);
   console.log(await page.locator("#username").inputValue());
@@ -88,3 +87,4 @@ test.only("child window handling", async ({ browser }) => {
   const titles = await cardTitles.allTextContents();
   console.log(titles);
 });
+
