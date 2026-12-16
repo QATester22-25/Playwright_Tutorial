@@ -18,7 +18,6 @@ export default defineConfig({
 
   use: {
     browserName: "chromium",
-    headless: false,
     screenshot: 'only-on-failure',
     trace: "on-first-retry",
   },
