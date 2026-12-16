@@ -93,6 +93,7 @@ test.only("end to end test", async ({ page }) => {
   expect(await page.locator(".cartSection h3").textContent()).toContain(productName);
   await page.locator(".cartSection.removeWrap button").nth(0).click();
   expect(await page.locator(".item__title").textContent()).toContain(productName);
+  expect(await page.locator(".user__name.mt-5 label").textContent()).toEqual(dataEmail);
   await page.locator(".row .field .input.txt.text-validated").fill("");
   await page.locator(".row .field .input.txt.text-validated").fill("6378612309567834");
   await page.locator(".input.ddl").first().selectOption("07");
@@ -122,13 +123,18 @@ test.only("end to end test", async ({ page }) => {
   const code = await page.locator(".em-spacer-1 .ng-star-inserted").textContent();
   expect(await page.locator(".line-item.product-info-column.m-3 .sub").textContent()).toEqual("Qty: 1");
   await page.locator('label[routerlink="/dashboard/myorders"]').click();
+  await page.locator("tbody").waitFor();
   expect(await page.locator(".container.table-responsive.py-5 h1")).toBeVisible();
-  const codes = await page.locator(".ng-star-inserted th[scope=row]").allTextContents();
   const normalizedCode =  code.replace(/\|/g, " ").trim();
-  const desiredCode =  codes.find(item => item.trim() === normalizedCode);
-  expect(await code === desiredCode);
+  const rows =  page.locator('tbody tr');
+  for (let i = 0; i < await rows.count(); i++){
+   
+    const rowOrderId = await rows.nth(i).locator('th').textContent();
+    
+    if ( rowOrderId.includes(normalizedCode)) {
+      await rows.nth(i).locator('button').first().click();
+    }
+  }
   
-  //expect(await page.locator(".ng-star-inserted th[scope=row]").allTextContents()).toContain(code);
-  await page.locator(".table.table-bordered.table-hover.ng-star-inserted .btn.btn-primary").nth(0).click();
-  expect(await page.locator(" .col-md-12 .content-title.-centered").textContent()).toEqual(" Product Ordered "); 
+  expect(await page.locator(".col-md-12 .content-title.-centered").textContent()).toContain("Product Ordered");
 });

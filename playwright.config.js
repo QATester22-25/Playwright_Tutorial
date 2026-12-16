@@ -8,7 +8,7 @@ export default defineConfig({
   testDir: "./tests",
 
   //Component timeOut
-  timeout: 40 * 1000,
+  timeout: 20 * 1000,
 
   //Assertion timeOut
   expect: {
@@ -18,6 +18,7 @@ export default defineConfig({
 
   use: {
     browserName: "chromium",
+    headless: false,
     screenshot: 'only-on-failure',
     trace: "on-first-retry",
   },
