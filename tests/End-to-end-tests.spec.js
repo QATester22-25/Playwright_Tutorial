@@ -136,5 +136,5 @@ test.only("end to end test", async ({ page }) => {
     }
   }
   
-  expect(await page.locator(".col-md-12 .content-title.-centered").textContent()).toContain("Product Ordered");
+   expect( await page.locator(".col-md-12 .content-title.-centered").textContent()).toContain("Product Ordered");
 });
