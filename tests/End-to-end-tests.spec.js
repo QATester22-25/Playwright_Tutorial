@@ -48,7 +48,6 @@ test("register and login test", async ({ page }) => {
   }
   await page.locator("[routerlink*='/dashboard/cart']").click();
   expect(await page.locator(".cartSection h3").textContent()).toContain(productName);
-  console.log(await page.locator(".cartSection h3").textContent());
   await page.locator(".cartSection.removeWrap button").nth(0).click();
   expect(await page.locator(".item__title").textContent()).toContain(productName);
   await page.locator(".row .field .input.txt.text-validated").fill("");
@@ -69,7 +68,7 @@ test("register and login test", async ({ page }) => {
   await setTimeout(4000);
 });
 
-test.only("login test", async ({ page }) => {
+test.only("end to end test", async ({ page }) => {
   page.goto("https://rahulshettyacademy.com/client/#/auth/login");
   const email = page.locator("#userEmail");
   const password = page.locator("#userPassword");
@@ -92,7 +91,6 @@ test.only("login test", async ({ page }) => {
   }
   await page.locator("[routerlink*='/dashboard/cart']").click();
   expect(await page.locator(".cartSection h3").textContent()).toContain(productName);
-  console.log(await page.locator(".cartSection h3").textContent());
   await page.locator(".cartSection.removeWrap button").nth(0).click();
   expect(await page.locator(".item__title").textContent()).toContain(productName);
   await page.locator(".row .field .input.txt.text-validated").fill("");
@@ -113,22 +111,24 @@ test.only("login test", async ({ page }) => {
   const countryButton =  dropd.locator('span');
   const optionsCount = await dropd.count();
   const suggestedCountry = await dropd.locator('span').allTextContents();
-  console.log(suggestedCountry);
+ 
   for (let i = 0; i < optionsCount; i++){
     if (suggestedCountry[i] === countryName) {
        await countryButton.nth(i).click();
-      console.log(suggestedCountry[i]);
     }
   }
   await page.locator(".actions a").click();
   expect(await page.locator(".line-item.product-info-column.m-3 .title").textContent()).toEqual(productName);
+  const code = await page.locator(".em-spacer-1 .ng-star-inserted").textContent();
   expect(await page.locator(".line-item.product-info-column.m-3 .sub").textContent()).toEqual("Qty: 1");
   await page.locator('label[routerlink="/dashboard/myorders"]').click();
   expect(await page.locator(".container.table-responsive.py-5 h1")).toBeVisible();
-  console.log(await page.locator(".container.table-responsive.py-5 h1").textContent())
-  await page.pause();
+  const codes = await page.locator(".ng-star-inserted th[scope=row]").allTextContents();
+  const normalizedCode =  code.replace(/\|/g, " ").trim();
+  const desiredCode =  codes.find(item => item.trim() === normalizedCode);
+  expect(await code === desiredCode);
+  
+  //expect(await page.locator(".ng-star-inserted th[scope=row]").allTextContents()).toContain(code);
   await page.locator(".table.table-bordered.table-hover.ng-star-inserted .btn.btn-primary").nth(0).click();
-  await page.pause();
-  expect(await page.locator(" .col-md-12 .content-title.-centered").textContent()).toEqual(" Product Ordered ");
-  console.log(await page.locator(" .col-md-12 .content-title.-centered").textContent());
+  expect(await page.locator(" .col-md-12 .content-title.-centered").textContent()).toEqual(" Product Ordered "); 
 });
