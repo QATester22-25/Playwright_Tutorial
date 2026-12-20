@@ -22,24 +22,34 @@ export default defineConfig({
     {
       name: "end-to-end",
       testMatch: "tests/03-End-to-end-tests.spec.js",
-      dependencies : ['login'],
+      dependencies: ["login"],
+      workers: 1,
+    },
+    {
+      name: "UIBasictest",
+      testMatch: "tests/04-UIBasictests.spec.js",
+      workers: 1,
+    },
+    {
+      name: "special-locators",
+      testMatch: "tests/special-locators-test.spec.js",
       workers: 1,
     },
   ],
 
   //Component timeOut
-  timeout: 20 * 1000,
+  timeout: 20000,
 
   //Assertion timeOut
   expect: {
-    timeout: 10 * 1000,
+    timeout: 5000,
   },
   reporter: "html",
 
   use: {
     browserName: "chromium",
     launchOptions: {
-      args: ['--start-maximized']
+      args: ["--start-maximized"],
     },
     viewport: null,
     headless: false,
